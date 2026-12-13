@@ -1,7 +1,7 @@
 [tools]
 go = "1.27.5"
 golangci-lint = "2.16.0"
-pulumi = "3.279.0"
+pulumi = "3.280.0"
 goreleaser = "2.20.6"
 svu = "3.4.4"
 "go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
