@@ -57,7 +57,9 @@ func testIDP(t *testing.T) (*httptest.Server, *rsa.PrivateKey) {
 	mux := http.NewServeMux()
 	srv := httptest.NewServer(nil)
 	mux.HandleFunc("/.well-known/openid-configuration", func(w http.ResponseWriter, _ *http.Request) {
-		_ = json.NewEncoder(w).Encode(map[string]string{"issuer": srv.URL, "jwks_uri": srv.URL + "/keys"})
+		if err := json.NewEncoder(w).Encode(map[string]string{"issuer": srv.URL, "jwks_uri": srv.URL + "/keys"}); err != nil {
+			t.Error(err)
+		}
 	})
 	mux.HandleFunc("/keys", func(w http.ResponseWriter, _ *http.Request) {
 		jwk := map[string]string{
@@ -65,7 +67,9 @@ func testIDP(t *testing.T) (*httptest.Server, *rsa.PrivateKey) {
 			"n": base64.RawURLEncoding.EncodeToString(key.N.Bytes()),
 			"e": base64.RawURLEncoding.EncodeToString(big.NewInt(int64(key.PublicKey.E)).Bytes()),
 		}
-		_ = json.NewEncoder(w).Encode(map[string]any{"keys": []any{jwk}})
+		if err := json.NewEncoder(w).Encode(map[string][]map[string]string{"keys": {jwk}}); err != nil {
+			t.Error(err)
+		}
 	})
 	srv.Config.Handler = mux
 	t.Cleanup(srv.Close)
