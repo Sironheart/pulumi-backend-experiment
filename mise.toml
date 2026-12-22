@@ -5,7 +5,7 @@ pulumi = "3.281.0"
 goreleaser = "2.20.6"
 svu = "3.4.4"
 "go:golang.org/x/vuln/cmd/govulncheck" = "v1.11.0"
-syft = "1.57.2"
+syft = "1.58.0"
 
 [env]
 AWS_REGION = { default = "eu-central-1" }
